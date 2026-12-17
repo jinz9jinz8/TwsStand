@@ -1,0 +1,69 @@
+# TWS充電スタンド
+
+- 日本語で簡潔に回答
+- 寸法はmm。推定値、CAD検証、実測、実機試験を区別する
+- 変更後はビルドを実行して検証結果を報告。
+
+## ファイル構成
+
+### 文書と設定
+
+| パス | 内容 |
+| --- | --- |
+| `AGENTS.md` | AIの作業方針とファイル構成 |
+| `README.md` | 利用者向けの製作・カスタマイズ手順 |
+| `CHANGELOG.md` | 版ごとの変更履歴 |
+| `AD-USB36CCFLT.md`、`AD-USB36CCFLT.pdf` | 基準アダプタの採寸記録と図面 |
+| `docs/diary.md` | 開発日誌と引き継ぎ事項 |
+| `docs/REVIEW.md` | 設計レビュー |
+| `docs/強度計算.md` | 荷重・支持条件、解析結果、実機検証の記録 |
+| `docs/note-0.0.9.md` | 0.0.9用のメモ |
+| `requirements.txt`、`.gitignore` | Pythonの依存パッケージとGitの除外設定 |
+
+### CADとビルド
+
+現行のM2ナット式を変更するときは、まず `top_cover.py` を確認する。リポジトリのルートで仮想環境を有効にし、`python build.py` を実行する。
+
+| パス | 役割 |
+| --- | --- |
+| `build.py` | `top_cover.py` → `cup_washer.py` の順に実行し、ADMeshで各印刷用STLのY-up版を生成・検査し、断面図3枚とBlenderの画像19枚を生成・検査 |
+| `build_runs.py` | Gitタグとコミットの取得、出力先の採番、成功したビルドの選択 |
+| `test_build_runs.py` | 同秒の採番、ブランチの分離、未完了ビルドの除外を検査 |
+| `build_paths.py` | ビルド内の共通パスとファイル名の管理 |
+| `dimensions.py` | 組立座標と共通寸法 |
+| `design.py` | 外装・下固定具・アダプタの共通形状と干渉検査 |
+| `verify.py` | STLのメッシュ検査。現行モデルでも検査関数を使用 |
+| `top_cover.py` | 四隅ネジ式の上面カバー・本体・カバー前後のナット用スリットの生成と組立検証 |
+| `cup_washer.py` | シャフト端のオプション部品、カップワッシャーの生成と寸法検査 |
+
+### 出力先
+
+`build.py` は毎回 `output/YYYYMMDD-HHMMSS-ブランチ名-連番/` を新規作成する。日本時間、ブランチ名の `/` などファイル名に使えない文字は `-` に変換、同秒の連番は001から。子プロセスには `TWS_BUILD_DIR` で同じ出力先を渡す。検査・描画・解析の単独実行時は現ブランチで開始日時が最新の成功分（`build.json` あり）を使う。部品だけの単独生成は別フォルダに保存する。生成物はGit管理外。
+
+| 配下のパス | 内容と生成元 |
+| --- | --- |
+| `print/` | `top_cover.py` の OuterPrint.stl・LowerPrint.stl、`cup_washer.py` の CupWasherPrint.stl と各部品の `.Y-UP.stl` |
+| `assembly/` | 組立用 TopCover.step、解析用 Cover.step・Sleeper.step、オプションの CupWasher.step |
+| `render/` | `top_cover.py` のM2ナット式の部品別STL。Blender用 |
+| `images/` | `section.py` の断面図、`scene.py`、`four.py`、`presentation.py` のレンダリング画像 |
+| `analysis/` | `strength.py --plot` の応力分布図 |
+
+### 個別に実行する解析・描画
+
+通常ビルドで単体図4枚、分解図、前後図、4台連結の全景、ケース装着例10枚（5配色×2方向）、配線例2枚、断面図3枚を生成する。分解図だけを再生成する場合は `blender -b -P presentation.py -- --assembly` を実行する。以下は個別の実行方法。解析や描画の前に入力モデルが対象の設計と一致するか確認する。
+
+- `strength.py` は旧構造用。四隅ネジ式には未対応。
+- `washer_strength.py` はカップワッシャー座面の接触を軸対称モデルで比較する。
+- `section.py` は組立STEPから中央断面、ケーブル周辺とナット経路を描画する。
+- `scene.py` と `four.py` はBlenderでそれぞれ単体の各方向と4台連結時の画像を生成する。
+- `presentation.py` は `blender -b -P presentation.py` で4台連結とケース装着例、配線例を生成する。配線例だけなら `blender -b -P presentation.py -- --desk` を実行する。
+
+## リリース管理
+
+リリースは `v0.0.9` のようなGitタグで管理する。変更内容は `CHANGELOG.md` に記録する。通常のビルドにタグは不要。成功時に `build.json` へブランチ名、コミット、当該コミットを直接指すタグ一覧、未コミット変更の有無を保存する。過去のタグを開発中のコミットの版番号に使わない。
+
+## README.md と docs/diary.md の使い分け
+
+- README.md は公開後の利用者向け。対応部品、印刷・組み立て・使用方法、カスタマイズ手順、利用判断に必要な制約や未検証事項を書く。
+- docs/diary.md は開発者とAIの引き継ぎ用。作業再開時に最新の記録を読み、進捗、発注状況、設計判断、検証結果、未確定案、次の確認事項を日付と対象バージョンを付けて記録する。
+- 試作中の案をREADME.mdで組み立て手順として案内しない。仕様が確定したら利用者に必要な内容をREADME.mdに反映し、検討経緯はdocs/diary.mdに残す。
