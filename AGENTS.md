@@ -78,20 +78,22 @@
 
 ## ビルドで出力される画像
 
+表のファイル名はビルドで生成するPNG、リンク先はリポジトリに収録したWebPの縮小版です。
+
 | 画像 | 内容 |
 | --- | --- |
-| [RoundFront.png](images/RoundFront.png) | 使用者側から見た本体の丸み |
-| [CoverUnderside.png](images/CoverUnderside.png) | カバーの裏面と後壁のナット挿入口 |
-| [Side.png](images/Side.png) | カバーと台の継ぎ目が見える側面図 |
-| [TopCover.png](images/TopCover.png) | 単体の上面とケーブル側 |
-| [NutPaths.png](images/NutPaths.png) | ナットの挿入経路とネジ軸断面 |
-| [Assembly.png](images/Assembly.png) | 1台分の分解図 |
-| [FrontBack.png](images/FrontBack.png) | 黒い4台連結スタンドの使用者側とケーブル側 |
-| [FourStands.png](images/FourStands.png) | 4台連結の全景 |
-| [FourStandsInUse.png](images/FourStandsInUse.png)、[FourStandsLow.png](images/FourStandsLow.png) | ブラックのケース装着例（斜め上・低い視点） |
-| [FourStandsInUseWhiteSteel.png](images/FourStandsInUseWhiteSteel.png)、[FourStandsLowWhiteSteel.png](images/FourStandsLowWhiteSteel.png) | ホワイト＆スチールのケース装着例 |
-| [FourStandsInUseWoodBrick.png](images/FourStandsInUseWoodBrick.png)、[FourStandsLowWoodBrick.png](images/FourStandsLowWoodBrick.png) | ウッドブリックのケース装着例 |
-| [FourStandsInUseTranslucent.png](images/FourStandsInUseTranslucent.png)、[FourStandsLowTranslucent.png](images/FourStandsLowTranslucent.png) | トランスルーセントのケース装着例 |
-| [FourStandsInUseGlow.png](images/FourStandsInUseGlow.png)、[FourStandsLowGlow.png](images/FourStandsLowGlow.png) | 蓄光のケース装着例（暗所） |
-| [Desk.png](images/Desk.png)、[DeskRear.png](images/DeskRear.png) | 異なるサイズのケース3個と空きスタンド1台、右側で束ねたケーブル4本の配置例（正面・背面） |
-| [Section.png](images/Section.png)、[Gap.png](images/Gap.png) | 中央断面とメス端子周辺の隙間 |
+| [RoundFront.png](images/RoundFront.webp) | 使用者側から見た本体の丸み |
+| [CoverUnderside.png](images/CoverUnderside.webp) | カバーの裏面と後壁のナット挿入口 |
+| [Side.png](images/Side.webp) | カバーと台の継ぎ目が見える側面図 |
+| [TopCover.png](images/TopCover.webp) | 単体の上面とケーブル側 |
+| [NutPaths.png](images/NutPaths.webp) | ナットの挿入経路とネジ軸断面 |
+| [Assembly.png](images/Assembly.webp) | 1台分の分解図 |
+| [FrontBack.png](images/FrontBack.webp) | 黒い4台連結スタンドの使用者側とケーブル側 |
+| [FourStands.png](images/FourStands.webp) | 4台連結の全景 |
+| [FourStandsInUse.png](images/FourStandsInUse.webp)、[FourStandsLow.png](images/FourStandsLow.webp) | ブラックのケース装着例（斜め上・低い視点） |
+| [FourStandsInUseWhiteSteel.png](images/FourStandsInUseWhiteSteel.webp)、[FourStandsLowWhiteSteel.png](images/FourStandsLowWhiteSteel.webp) | ホワイト＆スチールのケース装着例 |
+| [FourStandsInUseWoodBrick.png](images/FourStandsInUseWoodBrick.webp)、[FourStandsLowWoodBrick.png](images/FourStandsLowWoodBrick.webp) | ウッドブリックのケース装着例 |
+| [FourStandsInUseTranslucent.png](images/FourStandsInUseTranslucent.webp)、[FourStandsLowTranslucent.png](images/FourStandsLowTranslucent.webp) | トランスルーセントのケース装着例 |
+| [FourStandsInUseGlow.png](images/FourStandsInUseGlow.webp)、[FourStandsLowGlow.png](images/FourStandsLowGlow.webp) | 蓄光のケース装着例（暗所） |
+| [Desk.png](images/Desk.webp)、[DeskRear.png](images/DeskRear.webp) | 異なるサイズのケース3個と空きスタンド1台、右側で束ねたケーブル4本の配置例（正面・背面） |
+| [Section.png](images/Section.webp)、[Gap.png](images/Gap.webp) | 中央断面とメス端子周辺の隙間 |

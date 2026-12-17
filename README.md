@@ -2,28 +2,29 @@
 
 複数のTWSイヤホンのケースを、立てたまま一列に並べて充電できるスタンドです。
 
-## ケースを立てたまま充電
-ケースを横に寝かせると、中のイヤホンが充電端子から浮いてしまうことがあります。ケースを立てたまま充電できるように、スタンドの上面にUSB-C端子を固定します。
+## TWSケースを立てたまま充電
+TWSケースを横に寝かせると、中のイヤホンが充電端子から浮いてしまうことがあります。ケースを立てたまま充電できるように、スタンドの上面にUSB-C端子を固定します。
 
-![2本のシャフトで連結した4台のスタンド](images/FourStands.png)
+![2本のシャフトで連結した4台のスタンド](images/FourStands.webp)
 
-## ケースに合わせて間隔を調整
+## TWSケースに合わせて間隔を調整
 
-![ケースを載せた高さを見る](images/FourStandsLow.png)
+2本のシャフトで複数のスタンドを連結して、TWSケースの厚みに合わせた間隔を調整できます。
 
-2本のシャフトで複数のスタンドを連結して、ケースの厚みに合わせた間隔を調整できます。
+![4連スタンドにケースを3つ載せ、充電ケーブルを机の奥にまとめた使用例（CG）](images/Desk.webp)
 
-## 電子工作不要
+## 単純な構造
 
-既製のUSB L字変換アダプタを印刷パーツで挟んで4本のネジで留めるだけ。電子工作が不要で単純な構造です。充電ケーブルは各スタンドに1本ずつ接続します。
+電子工作不要の単純構造。既製のUSB L字変換アダプタを印刷パーツで挟んで4本のネジで留めるだけ。
+- 充電ケーブルは各スタンドに1本ずつ接続します。
 
-<img src="images/Assembly.png" width="420" alt="上面カバー、ナット、変換アダプタ、本体、Oリング、底面から入れるボルトの分解図">
+![立体分解図](images/Assembly.webp)
 
 ## 充電ケーブルの抜き方
 
 スタンド上面のUSB-C端子の根元を指で支え、もう片方の手でケーブルのコネクタをつまんで、まっすぐ引き抜いてください。
 
-<img src="images/Unplug.png" width="420" alt="左手の親指で端子の根元を支えながら、右手でコネクタを水平に引き抜く様子">
+![ケーブルの抜き方](images/Unplug.webp)
 
 ## カラーバリエーション
 
@@ -31,33 +32,33 @@
 
 ### ブラック
 
-[![ウォールナット調の天板にブラックのスタンドを4台並べ、黒と白のTWSケースを載せた例](images/FourStandsInUse.png)](images/FourStandsInUse.png)
+[![ウォールナット調の天板にブラックのスタンドを4台並べ、黒と白のTWSケースを載せた例](images/FourStandsInUse.webp)](images/FourStandsInUse.webp)
 
-主張の少ないブラックです。[低い位置から見る](images/FourStandsLow.png)
+主張の少ないブラックです。[低い位置から見る](images/FourStandsLow.webp)
 
 ### ホワイト＆スチール
 
-[![白い天板に白いスタンドを並べ、白いケース3つとレモン色のケース1つを載せた例](images/FourStandsInUseWhiteSteel.png)](images/FourStandsInUseWhiteSteel.png)
+[![白い天板に白いスタンドを並べ、白いケース3つとレモン色のケース1つを載せた例](images/FourStandsInUseWhiteSteel.webp)](images/FourStandsInUseWhiteSteel.webp)
 
-白い樹脂にステンレス色のシャフトを合わせました。[低い位置から見る](images/FourStandsLowWhiteSteel.png)
+白い樹脂にステンレス色のシャフトを合わせました。[低い位置から見る](images/FourStandsLowWhiteSteel.webp)
 
 ### ウッドブリック
 
-[![アイボリーの天板に木の色のスタンドを並べ、左から白、黒、オレンジ、樹脂ブルーのケースを載せた例](images/FourStandsInUseWoodBrick.png)](images/FourStandsInUseWoodBrick.png)
+[![アイボリーの天板に木の色のスタンドを並べ、左から白、黒、オレンジ、樹脂ブルーのケースを載せた例](images/FourStandsInUseWoodBrick.webp)](images/FourStandsInUseWoodBrick.webp)
 
-左からチェリー、バーチ、ウォールナット、オークをイメージした樹脂色に、白い樹脂チューブを合わせました。[低い位置から見る](images/FourStandsLowWoodBrick.png)
+左からチェリー、バーチ、ウォールナット、オークをイメージした樹脂色に、白い樹脂チューブを合わせました。[低い位置から見る](images/FourStandsLowWoodBrick.webp)
 
 ### トランスルーセント
 
-[![白い天板に半透明のスタンド4台を並べ、透明なポリカーボネート丸棒で連結した例](images/FourStandsInUseTranslucent.png)](images/FourStandsInUseTranslucent.png)
+[![白い天板に半透明のスタンド4台を並べ、透明なポリカーボネート丸棒で連結した例](images/FourStandsInUseTranslucent.webp)](images/FourStandsInUseTranslucent.webp)
 
-すりガラス調の半透明樹脂に、透明なポリカーボネートの中実丸棒（φ6 × 150 mm）とシリコンキャップを合わせました。[低い位置から見る](images/FourStandsLowTranslucent.png)
+すりガラス調の半透明樹脂に、透明なポリカーボネートの中実丸棒（φ6 × 150 mm）とシリコンキャップを合わせました。[低い位置から見る](images/FourStandsLowTranslucent.webp)
 
 ### 蓄光
 
-[![暗い部屋で台とカバーが黄緑色に光る例](images/FourStandsInUseGlow.png)](images/FourStandsInUseGlow.png)
+[![暗い部屋で台とカバーが黄緑色に光る例](images/FourStandsInUseGlow.webp)](images/FourStandsInUseGlow.webp)
 
-暗い部屋で照明をつけずにTWSケースを見つけられるよう、台とカバーに蓄光樹脂を使う案です。ケースを取り出した後も空いたスタンドの光が目印になるので、使い終わって戻すときにも充電位置を探しやすくなります。[低い位置から見る](images/FourStandsLowGlow.png)
+暗い部屋で照明をつけずにTWSケースを見つけられるよう、台とカバーに蓄光樹脂を使う案です。ケースを取り出した後も空いたスタンドの光が目印になるので、使い終わって戻すときにも充電位置を探しやすくなります。[低い位置から見る](images/FourStandsLowGlow.webp)
 
 ※: 発光色と明るさはCG上の想定です。実際の明るさや持続時間は未検証です。
 
@@ -114,7 +115,7 @@ python -m pip install -r requirements.txt
 python build.py
 ```
 
-[build.py](build.py) を実行すると、[top_cover.py](top_cover.py) が組み立て時の干渉と印刷用STLのメッシュを検査します。続いてビルドごとの出力先にある `images/` に次の22枚を生成します。表のリンクからは、リポジトリに収録した幅640 pxの縮小版を開けます。
+[build.py](build.py) を実行すると、[top_cover.py](top_cover.py) が組み立て時の干渉と印刷用STLのメッシュを検査します。続いてビルドごとの出力先にある `images/` にPNG画像を22枚生成します。READMEでは、リポジトリの `images/` に収録したWebP形式の縮小版を使用しています。
 
 ビルドごとに `output/YYYYMMDD-HHMMSS-ブランチ名-連番/` を作成し、開始時に保存先を表示します。時刻は日本時間、ブランチ名の `/` などファイル名に使えない文字は `-` に変換します（例：`try/roundFront` → `try-roundFront`）。同じ秒・同じブランチでは `001`、`002` と採番します。再ビルドしても過去の出力は残ります。
 
@@ -148,9 +149,9 @@ FDMでは、ナット用スリットの天井や座ぐりの段差に発生す�
 
 分解図では、3Dプリントする上面カバーを水色、本体をミントグリーンで示しています。中央の黒い部品が変換アダプタです。
 
-<img src="images/Assembly.png" width="420" alt="上面カバー、ナット、変換アダプタ、本体、Oリング、底面から入れるボルトの分解図">
+<img src="images/Assembly.webp" width="420" alt="上面カバー、ナット、変換アダプタ、本体、Oリング、底面から入れるボルトの分解図">
 
-![カバー裏面のナット挿入口](images/CoverUnderside.png) · ![ナットの向きとボルトの断面](images/NutPaths.png)
+![カバー裏面のナット挿入口](images/CoverUnderside.webp) · ![ナットの向きとボルトの断面](images/NutPaths.webp)
 
 印刷後、Oリング溝に垂れがないか、初層の広がりでパイプ穴の入口が狭くなっていないかを確認します。
 
