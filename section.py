@@ -107,8 +107,8 @@ def nut_plan(parts):
     """水平断面はナットが通る高さ、縦断面はネジ軸を通る位置で切る。"""
     from dimensions import FASTENERS, SCREW_YS, LID_Y0, LID_WALL_Y, SLOT_Z, SCREW_LENGTH, NUT_POCKET, NUT_TAPER_WIDTH, NUT_FLATS
     from top_cover import BLIND_END, NUT_TOP
-    fig, axes = plt.subplots(1, 2, figsize=(12, 6), facecolor=BACK)
-    fig.subplots_adjust(.04, .05, .96, .91, wspace=.14)
+    fig, axes = plt.subplots(1, 2, figsize=(12, 9), facecolor=BACK)
+    fig.subplots_adjust(.04, .37, .96, .94, wspace=.14)
     for horizontal, ax in zip((True, False), axes):
         if horizontal:
             plane = cq.Face.makePlane(100, 100, (0, 0, NUT_TOP-1), (0, 0, 1))
@@ -141,6 +141,34 @@ def nut_plan(parts):
     leader(ax, "M2ナット", (FASTENERS[0][0]-1.5, SLOT_Z+.8), (-10, 30))
     label(ax, "底面から挿入", 0, -2)
     leader(ax, f"M2 × {SCREW_LENGTH}", (FASTENERS[1][0], 12), (4, 15))
+    # ケーブル側のスリットを軸で切り、組立中の向き（+Zが下）で拡大。
+    from dimensions import NUT_RECESS, BORE_R
+    from top_cover import RECESS_ROOF
+    i = len(FASTENERS) - 1
+    x, y = FASTENERS[i]
+    plane = cq.Face.makePlane(90, 90, (x, 0, 0), (1, 0, 0))
+    for j, title in enumerate((f"裏返して仮置き　くぼみ {NUT_RECESS:.2f} mm", "締結後　ナットは座面に戻る")):
+        ax = fig.add_axes([.04+.49*j, .025, .43, .265])
+        ax.set_aspect("equal")
+        ax.axis([-6.5, 4, 20, 15.15])
+        ax.axis("off")
+        ax.set_title(title, color=INK, fontsize=14)
+        nut = parts[f"Nut{i}"]
+        pieces = [("Cover", parts["Cover"])]
+        if j == 0:
+            nut = nut.translate((0, 0, RECESS_ROOF-NUT_TOP))
+        else:
+            pieces.extend([("Sleeper", parts["Sleeper"]), ("Screw", parts[f"Screw{i}"])])
+        pieces.append(("Nut", nut))
+        for name, solid in pieces:
+            for face in plane.intersect(solid).Faces():
+                for k, wire in enumerate([face.outerWire(), *face.innerWires()]):
+                    ax.add_patch(Polygon([(y-p.y, p.z) for p in wire.sample(.002)[0]],
+                                         fc=BACK if k else COLORS[name], ec=INK, lw=.8))
+        if j == 0:
+            ax.annotate("", (-2.55, 17), (-6, 17),
+                        arrowprops=dict(arrowstyle="-|>", color=ACCENT, lw=2))
+            ax.plot([-NUT_FLATS / 3**.5, -BORE_R], [RECESS_ROOF]*2, lw=2.5, color="#FFBE56")
     fig.savefig(IMAGES / "NutPaths.png", dpi=140)
     plt.close(fig)
 

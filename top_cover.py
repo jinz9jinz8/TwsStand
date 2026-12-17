@@ -1,4 +1,4 @@
-"""上からアダプタとカバーを組む四隅M2式。"""
+"""カバーの前後からナットを挿入し、底面から締める四隅M2式。"""
 from math import sqrt
 from shutil import copyfile
 
@@ -7,11 +7,12 @@ import cadquery as cq
 from build_runs import start_part
 from design import W, adapter, axle, block, bounds, curve, export_mesh, hardware, rounded
 from dimensions import (
+    NUT_RECESS, NUT_RECESS_CLEARANCE,
     BORE_R, HEAD_HEIGHT, NUT_HEIGHT, SCREW_LENGTH, SCREW_R,
     ADAPTER_W, CABLE_BOTTOM, CABLE_HEIGHT, DESK_Z, END_Y, FASTENERS, END_RADIUS,
     EXTENSION_SIDE, EXTENSION_CEILING, EXTENSION_INNER_W,
     LID_WALL_Y, LID_LEDGE_Z, LID_CHANNEL_W, LID_INNER_Y, LID_RELIEF,
-    GROOVE_R, GROOVE_WIDTH, HEAD_R, LID_BOTTOM, LID_GAP, LID_ROOT_R, LID_W, LID_WEB, LID_Y0,
+    GROOVE_R, GROOVE_WIDTH, SEAL_ENTRY_WIDTH, HEAD_R, LID_BOTTOM, LID_GAP, LID_ROOT_R, LID_W, LID_WEB, LID_Y0,
     LOWER_BORE_R, NUT_CATCH, NUT_STOP, NUT_TAPER_RUN, NUT_TAPER_WIDTH, SLOT_Z, SLOT_HEIGHT, NUT_FLATS, NUT_POCKET, POCKET_W, RAIL_R, RAIL_Y, RAIL_Z, SCREW_X, SCREW_YS,
     SHELF_Z, SOCKET_Y, STAND_W, STOP_Y, TOP_Z,
 )
@@ -23,6 +24,8 @@ CABLE_EDGE_R = 2.0
 CABLE_CHANNEL_W = 14.5
 CABLE_ROOT_R = 1.0
 NUT_TOP = SLOT_Z + NUT_HEIGHT
+SLOT_ROOF = SLOT_Z + SLOT_HEIGHT
+RECESS_ROOF = SLOT_ROOF + NUT_RECESS
 HEAD_SEAT = DESK_Z + HEAD_HEIGHT + .5
 TIP = HEAD_SEAT + SCREW_LENGTH
 BLIND_END = TIP + 1.0  # ボルト先端から止まり穴の奥までの公称隙間
@@ -55,8 +58,11 @@ def nut_slot(x, y):
             (NUT_POCKET/2, length),
             (NUT_POCKET/2, length+1)]
     points = [(0, -stop)] + side + [(-u,v) for u,v in reversed(side)]
-    return (W("XY", origin=(x,y,SLOT_Z)).polyline([(u,direction*v) for u,v in points])
+    slot = (W("XY", origin=(x,y,SLOT_Z)).polyline([(u,direction*v) for u,v in points])
             .close().extrude(SLOT_HEIGHT))
+    # 天井だけを掘り込む。テーパーの外側まで広げず、締結時の座面は変えない。
+    pocket = hexagon(x, y, NUT_FLATS + 2*NUT_RECESS_CLEARANCE, SLOT_ROOF, RECESS_ROOF)
+    return slot.union(pocket.intersect(slot.translate((0, 0, NUT_RECESS))))
 
 
 def fasteners(x, y):
@@ -89,7 +95,7 @@ def make():
     for y in RAIL_Y:
         base = base.cut(axle(y, RAIL_Z, LOWER_BORE_R, -STAND_W, STAND_W))
         base = base.cut(axle(y, RAIL_Z, GROOVE_R, -GROOVE_WIDTH/2, GROOVE_WIDTH/2))
-        base = base.cut(block(GROOVE_WIDTH, y-2.8, y+2.8, 0, RAIL_Z))
+        base = base.cut(block(GROOVE_WIDTH, y-SEAL_ENTRY_WIDTH/2, y+SEAL_ENTRY_WIDTH/2, 0, RAIL_Z))
     # アダプタ受けの曲率はアダプタ下面に合わせる。
     bed = block(POCKET_W, LID_INNER_Y, STOP_Y, 15, 26).intersect(curve(56))
     base = base.cut(bed)
@@ -124,6 +130,23 @@ def make():
         lid = lid.cut(nut_slot(x, y)).cut(cylinder(BORE_R, LID_BOTTOM-1, BLIND_END, x, y))
         parts[f"Screw{i}"], parts[f"Nut{i}"] = fasteners(x, y)
     return dict(Cover=lid, Sleeper=base, **parts)
+
+
+def verify_recess(lid, nut, x, y, direction):
+    """ゲージとは独立に、反転時の落ち込みと締結位置への復帰を検査する。"""
+    assert NUT_TOP < SLOT_ROOF < RECESS_ROOF < TIP
+    for offset in (0, -direction*NUT_CATCH):
+        # ネジ軸上と治具の押し止め位置のどちらでも、上下の掃引体が通る。
+        travel = hexagon(x, y+offset, NUT_FLATS, SLOT_Z, RECESS_ROOF)
+        assert travel.val().intersect(lid).Volume() < 1e-7
+        seated = nut.translate((0, offset, RECESS_ROOF-NUT_TOP)).val()
+        assert seated.translate((0, 0, .01)).intersect(lid).Volume() > .001
+        # くぼみに入ったままでは入口側へずらせない。
+        assert seated.translate((0, direction*.25, 0)).intersect(lid).Volume() > .001
+    # 通常の挿入経路は従来の高さのままで、入口までくぼみが続いていない。
+    approach = nut.translate((0, direction, SLOT_ROOF-NUT_TOP)).val()
+    assert approach.intersect(lid).Volume() < 1e-7
+    assert approach.translate((0, 0, .01)).intersect(lid).Volume() > .001
 
 
 def verify(parts):
@@ -188,6 +211,7 @@ def verify(parts):
         direction = -1 if y == SCREW_YS[0] else 1
         edge = LID_Y0 if direction < 0 else STOP_Y
         nut = parts[f"Nut{i}"]
+        verify_recess(lid.val(), nut, x, y, direction)
         assert abs(bounds(parts[f"Screw{i}"])[2]-DESK_Z-.5) < 1e-5
         # 台の端壁がスリット入口の全幅・全高を覆う。
         y1 = edge + direction*(LID_GAP+.01)
@@ -215,9 +239,15 @@ def verify(parts):
         turned = nut.rotate((x,y,0), (x,y,1), 30)
         assert lid.val().intersect(turned.val()).Volume() > .001
         assert nut.val().intersect(throat.val()).Volume() < 1e-5
+    # カバーを裏返し、アダプタ、台の順に下ろす。組立座標では-Z側から近づく。
+    for dz in (-12, -6, -1, -.1):
+        for moving, target in (("Plug", "Cover"), ("Body", "Cover"),
+                               ("Sleeper", "Body"), ("Sleeper", "Cover")):
+            obj = parts[moving].val().translate((0, 0, dz))
+            assert obj.intersect(parts[target].val()).Volume() < 1e-6, (moving, target, dz)
     assert base.val().intersect(throat.val()).Volume() < 1e-5
     assert lid.val().intersect(rounded(4.8,-5.2,5.2,22.1,35,2).val()).Volume() < 1e-5
-    print(f"CAD OK: width {STAND_W}, lid {LID_W:.3f}, X ±{SCREW_X:.3f}, nut paths x4")
+    print(f"CAD OK: width {STAND_W}, lid {LID_W:.3f}, X ±{SCREW_X:.3f}, nut paths x4, recess +Z {NUT_RECESS:.2f} x4")
 
 
 def main():

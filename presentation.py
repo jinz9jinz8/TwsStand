@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_paths import IMAGES, RENDER, assembly_parts
 from dimensions import RAIL_R, SOCKET_Y, SOCKET_Z, CABLE_HEIGHT, FASTENERS, SCREW_YS, LID_Y0, STOP_Y, DESK_Z, TOP_Z, RAIL_Y, RAIL_Z
 
-POSITIONS = (-55.5, -18.5, 18.5, 55.5)
+from dimensions import STAND_CENTERS as POSITIONS
 # READMEのケース寸法例。底の隙間、角の丸み、蓋の位置は外観用の仮定。
 THICKNESS, WIDTH, HEIGHT = 25.9, 67.31, 50.07
 CASE_GAP = 0.5
@@ -195,6 +195,24 @@ def shaft_ends(rail, rubber):
             bevel = head.modifiers.new('Edge', 'BEVEL')
             bevel.width = .12
             bevel.segments = 3
+
+
+def spacing_views(directory):
+    """軸と両端の台を動かさず、同一の正投影で4台と3台を比較する。"""
+    for positions in (POSITIONS, (POSITIONS[0], 0, POSITIONS[-1])):
+        scene = studio()
+        black = material('Body', (.014, .015, .018))
+        stands(scene, black, positions)
+        shaft_ends(bpy.data.materials['Oxide'], black)
+        mesh = case_mesh()
+        mesh.materials.append(material('Porcelain', (.78, .81, .84), roughness=.32))
+        mesh.materials.append(black)
+        for x in positions:
+            case = bpy.data.objects.new('Case', mesh)
+            scene.collection.objects.link(case)
+            case.location = (x, 0, TOP_Z + CASE_GAP)
+        render(scene, directory / f'Spacing{len(positions)}',
+               (0, -320, 104), 1840, 1120, 184, 32)
 
 
 def front_back(scene, directory):
@@ -399,7 +417,9 @@ def main():
             single_view(studio())
             cover_underside(studio())
         if "--views" in sys.argv:
-            front_back(studio(), Path(sys.argv[sys.argv.index("--views") + 1]))
+            directory = Path(sys.argv[sys.argv.index("--views") + 1])
+            spacing_views(directory)
+            front_back(studio(), directory)
         if "--all" not in sys.argv:
             return
     scene = studio()

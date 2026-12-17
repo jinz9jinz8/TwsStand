@@ -19,6 +19,7 @@ CABLE_HEIGHT = 6.5
 CABLE_BOTTOM = SOCKET_Z - CABLE_HEIGHT / 2
 SHELF_Z = CABLE_BOTTOM - 1.97
 
+STAND_CENTERS = (-55.5, -18.5, 18.5, 55.5)  # 4台連結の描画例
 RAIL_Y = (-23.9, 25.1)
 RAIL_Z = 8.0
 RAIL_R = 3.0
@@ -27,6 +28,7 @@ OUTER_BORE_R = 3.30
 SEAL_SECTION = 1.0  # SS-060-1A、内径6
 GROOVE_R = RAIL_R + SEAL_SECTION * .90  # 半径方向に10%圧縮
 GROOVE_WIDTH = 1.50
+SEAL_ENTRY_WIDTH = 5.60  # 底面のOリング挿入口（Y方向）
 
 # 四隅ネジ式。X方向はアダプタ側から外周へ積み上げる。
 ADAPTER_W = 12.3
@@ -41,6 +43,8 @@ NUT_FLATS = 4.0
 NUT_HEIGHT = 1.6
 SLOT_Z = 16.0
 SLOT_HEIGHT = 2.0
+NUT_RECESS = .30  # 裏返したカバーでナットが落ち込む深さ（+Z）
+NUT_RECESS_CLEARANCE = .10  # ネジ軸中心の六角形の各面に追加する逃げ
 NUT_CATCH = .10  # ナット中心がネジ軸を越えてから両側のテーパーに当たる距離
 NUT_STOP = .40  # 公称ナットの先端がV字に届く中心位置（締結位置ではない）
 NUT_TAPER_RUN = .30  # 保持開始の手前から傾斜を強める距離

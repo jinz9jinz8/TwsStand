@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="460" viewBox="0 0 960 460" role="img" aria-labelledby="title desc">
+<title id="title">外出用のTWSと寝ホンを2個ずつ並べる例</title>
+<desc id="desc">内側の2台をそれぞれ外側へ4 mmずつ移すと中央の隙間が11.1 mmから19.1 mmに広がります。</desc>
+<rect width="960" height="460" fill="#f8f8f4"/>
+<g font-family="Noto Sans CJK JP,sans-serif" fill="#19363c">
+<text x="32" y="40" font-weight="bold" font-size="25">用途ごとに、2台ずつ</text>
+<text x="925" y="40" text-anchor="end" font-size="17">ケース間の隙間（mm）</text>
+<g transform="translate(0 84)"><text x="28" y="85" font-size="21" font-weight="bold">等間隔</text><rect x="175" y="122" width="750" height="12" rx="3" fill="#a5b3b8"/>
+<g transform="translate(272.5 0)"><rect x="-74.25" y="104" width="148.5" height="48" rx="10" fill="#20373d"/><rect x="-64.75" y="13" width="129.5" height="87" rx="24" fill="#16786b"/><path d="M-64.75 43h129.5" stroke="#19363c" opacity=".5" stroke-width="2"/><text x="0" y="78" font-size="21" text-anchor="middle" fill="white">外出用</text></g>
+<g transform="translate(457.5 0)"><rect x="-74.25" y="104" width="148.5" height="48" rx="10" fill="#20373d"/><rect x="-64.75" y="13" width="129.5" height="87" rx="24" fill="#16786b"/><path d="M-64.75 43h129.5" stroke="#19363c" opacity=".5" stroke-width="2"/><text x="0" y="78" font-size="21" text-anchor="middle" fill="white">外出用</text></g>
+<g transform="translate(642.5 0)"><rect x="-74.25" y="104" width="148.5" height="48" rx="10" fill="#20373d"/><rect x="-64.75" y="13" width="129.5" height="87" rx="24" fill="#505889"/><path d="M-64.75 43h129.5" stroke="#19363c" opacity=".5" stroke-width="2"/><text x="0" y="78" font-size="21" text-anchor="middle" fill="white">寝ホン</text></g>
+<g transform="translate(827.5 0)"><rect x="-74.25" y="104" width="148.5" height="48" rx="10" fill="#20373d"/><rect x="-64.75" y="13" width="129.5" height="87" rx="24" fill="#505889"/><path d="M-64.75 43h129.5" stroke="#19363c" opacity=".5" stroke-width="2"/><text x="0" y="78" font-size="21" text-anchor="middle" fill="white">寝ホン</text></g>
+<path d="M337.25 6V24M392.75 6V24M337.25 15H392.75" stroke="#19363c" stroke-width="2"/><text x="365.0" y="0" fill="#19363c" font-weight="bold" font-size="22" text-anchor="middle">11.1</text>
+<path d="M522.25 6V24M577.75 6V24M522.25 15H577.75" stroke="#19363c" stroke-width="2"/><text x="550.0" y="0" fill="#19363c" font-weight="bold" font-size="22" text-anchor="middle">11.1</text>
+<path d="M707.25 6V24M762.75 6V24M707.25 15H762.75" stroke="#19363c" stroke-width="2"/><text x="735.0" y="0" fill="#19363c" font-weight="bold" font-size="22" text-anchor="middle">11.1</text>
+</g>
+<g transform="translate(0 269)"><text x="28" y="85" font-size="21" font-weight="bold">中央を広く</text><rect x="175" y="122" width="750" height="12" rx="3" fill="#a5b3b8"/>
+<g transform="translate(272.5 0)"><rect x="-74.25" y="104" width="148.5" height="48" rx="10" fill="#20373d"/><rect x="-64.75" y="13" width="129.5" height="87" rx="24" fill="#16786b"/><path d="M-64.75 43h129.5" stroke="#19363c" opacity=".5" stroke-width="2"/><text x="0" y="78" font-size="21" text-anchor="middle" fill="white">外出用</text></g>
+<g transform="translate(437.5 0)"><rect x="-74.25" y="104" width="148.5" height="48" rx="10" fill="#20373d"/><rect x="-64.75" y="13" width="129.5" height="87" rx="24" fill="#16786b"/><path d="M-64.75 43h129.5" stroke="#19363c" opacity=".5" stroke-width="2"/><text x="0" y="78" font-size="21" text-anchor="middle" fill="white">外出用</text></g>
+<g transform="translate(662.5 0)"><rect x="-74.25" y="104" width="148.5" height="48" rx="10" fill="#20373d"/><rect x="-64.75" y="13" width="129.5" height="87" rx="24" fill="#505889"/><path d="M-64.75 43h129.5" stroke="#19363c" opacity=".5" stroke-width="2"/><text x="0" y="78" font-size="21" text-anchor="middle" fill="white">寝ホン</text></g>
+<g transform="translate(827.5 0)"><rect x="-74.25" y="104" width="148.5" height="48" rx="10" fill="#20373d"/><rect x="-64.75" y="13" width="129.5" height="87" rx="24" fill="#505889"/><path d="M-64.75 43h129.5" stroke="#19363c" opacity=".5" stroke-width="2"/><text x="0" y="78" font-size="21" text-anchor="middle" fill="white">寝ホン</text></g>
+<path d="M337.25 6V24M372.75 6V24M337.25 15H372.75" stroke="#19363c" stroke-width="2"/><text x="355.0" y="0" fill="#19363c" font-weight="bold" font-size="22" text-anchor="middle">7.1</text>
+<path d="M502.25 6V24M597.75 6V24M502.25 15H597.75" stroke="#ad461e" stroke-width="2"/><text x="550.0" y="0" fill="#ad461e" font-weight="bold" font-size="22" text-anchor="middle">19.1</text>
+<path d="M727.25 6V24M762.75 6V24M727.25 15H762.75" stroke="#19363c" stroke-width="2"/><text x="745.0" y="0" fill="#19363c" font-weight="bold" font-size="22" text-anchor="middle">7.1</text>
+</g>
+<text x="550" y="448" font-size="16" text-anchor="middle">シャフト長 150 mm・ケース厚 25.9 mm の例（左右方向のみ同縮尺）</text></g></svg>
