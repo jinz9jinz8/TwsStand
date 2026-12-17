@@ -48,6 +48,11 @@
 | `images/` | `section.py` の断面図、`scene.py`、`four.py`、`presentation.py` のレンダリング画像 |
 | `analysis/` | `strength.py --plot` の応力分布図 |
 
+### 画像を個別に再生成する（任意）
+
+ビルド後に `blender -b -P presentation.py` で4台連結の全景とケース装着例（5配色×2方向）、配線例2枚の計13枚、`python section.py` で断面図3枚を再生成できます。ケースは外観確認用の参考モデルです。
+
+
 ### 個別に実行する解析・描画
 
 通常ビルドで単体図4枚、分解図、前後図、4台連結の全景、ケース装着例10枚（5配色×2方向）、配線例2枚、断面図3枚を生成する。分解図だけを再生成する場合は `blender -b -P presentation.py -- --assembly` を実行する。以下は個別の実行方法。解析や描画の前に入力モデルが対象の設計と一致するか確認する。
@@ -67,3 +72,23 @@
 - README.md は公開後の利用者向け。対応部品、印刷・組み立て・使用方法、カスタマイズ手順、利用判断に必要な制約や未検証事項を書く。
 - docs/diary.md は開発者とAIの引き継ぎ用。作業再開時に最新の記録を読み、進捗、発注状況、設計判断、検証結果、未確定案、次の確認事項を日付と対象バージョンを付けて記録する。
 - 試作中の案をREADME.mdで組み立て手順として案内しない。仕様が確定したら利用者に必要な内容をREADME.mdに反映し、検討経緯はdocs/diary.mdに残す。
+
+## ビルドで出力される画像
+
+| 画像 | 内容 |
+| --- | --- |
+| [RoundFront.png](images/RoundFront.png) | 使用者側から見た本体の丸み |
+| [CoverUnderside.png](images/CoverUnderside.png) | カバーの裏面と後壁のナット挿入口 |
+| [Side.png](images/Side.png) | カバーと台の継ぎ目が見える側面図 |
+| [TopCover.png](images/TopCover.png) | 単体の上面とケーブル側 |
+| [NutPaths.png](images/NutPaths.png) | ナットの挿入経路とネジ軸断面 |
+| [Assembly.png](images/Assembly.png) | 1台分の分解図 |
+| [FrontBack.png](images/FrontBack.png) | 黒い4台連結スタンドの使用者側とケーブル側 |
+| [FourStands.png](images/FourStands.png) | 4台連結の全景 |
+| [FourStandsInUse.png](images/FourStandsInUse.png)、[FourStandsLow.png](images/FourStandsLow.png) | ブラックのケース装着例（斜め上・低い視点） |
+| [FourStandsInUseWhiteSteel.png](images/FourStandsInUseWhiteSteel.png)、[FourStandsLowWhiteSteel.png](images/FourStandsLowWhiteSteel.png) | ホワイト＆スチールのケース装着例 |
+| [FourStandsInUseWoodBrick.png](images/FourStandsInUseWoodBrick.png)、[FourStandsLowWoodBrick.png](images/FourStandsLowWoodBrick.png) | ウッドブリックのケース装着例 |
+| [FourStandsInUseTranslucent.png](images/FourStandsInUseTranslucent.png)、[FourStandsLowTranslucent.png](images/FourStandsLowTranslucent.png) | トランスルーセントのケース装着例 |
+| [FourStandsInUseGlow.png](images/FourStandsInUseGlow.png)、[FourStandsLowGlow.png](images/FourStandsLowGlow.png) | 蓄光のケース装着例（暗所） |
+| [Desk.png](images/Desk.png)、[DeskRear.png](images/DeskRear.png) | 異なるサイズのケース3個と空きスタンド1台、右側で束ねたケーブル4本の配置例（正面・背面） |
+| [Section.png](images/Section.png)、[Gap.png](images/Gap.png) | 中央断面とメス端子周辺の隙間 |
