@@ -127,11 +127,10 @@ python build.py
 
 M2ナット式のスタンド1台には、次のSTLを各1個印刷します。
 
-| 主な出力ファイル | 用途 |
+| 印刷用STL | 部品 |
 | --- | --- |
-| `print/OuterPrint.stl` | 上面カバーの印刷用 |
-| `print/LowerPrint.stl` | スタンド本体の印刷用 |
-| `assembly/TopCover.step` | 1台分の組立モデル |
+| `print/OuterPrint.stl` | 上面カバー |
+| `print/LowerPrint.stl` | スタンド本体 |
 
 FDMでは、ナット用スリットの天井や座ぐりの段差に発生するブリッジをスライサーで確認してください。内部に除去できないサポートが残るとナットを通せません。
 
