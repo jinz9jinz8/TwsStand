@@ -197,24 +197,6 @@ def shaft_ends(rail, rubber):
             bevel.segments = 3
 
 
-def spacing_views(directory):
-    """軸と両端の台を動かさず、同一の正投影で4台と3台を比較する。"""
-    for positions in (POSITIONS, (POSITIONS[0], 0, POSITIONS[-1])):
-        scene = studio()
-        black = material('Body', (.014, .015, .018))
-        stands(scene, black, positions)
-        shaft_ends(bpy.data.materials['Oxide'], black)
-        mesh = case_mesh()
-        mesh.materials.append(material('Porcelain', (.78, .81, .84), roughness=.32))
-        mesh.materials.append(black)
-        for x in positions:
-            case = bpy.data.objects.new('Case', mesh)
-            scene.collection.objects.link(case)
-            case.location = (x, 0, TOP_Z + CASE_GAP)
-        render(scene, directory / f'Spacing{len(positions)}',
-               (0, -320, 104), 1840, 1120, 184, 32)
-
-
 def front_back(scene, directory):
     neutral_background(scene)
     black = material('Black', (.013, .015, .019))
@@ -418,7 +400,6 @@ def main():
             cover_underside(studio())
         if "--views" in sys.argv:
             directory = Path(sys.argv[sys.argv.index("--views") + 1])
-            spacing_views(directory)
             front_back(studio(), directory)
         if "--all" not in sys.argv:
             return

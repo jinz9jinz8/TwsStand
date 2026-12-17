@@ -2,6 +2,8 @@
 
 ## 未リリース
 
+- 未使用の `Gap.png` と `Spacing.png`、間隔比較用の中間画像2枚の生成を終了。通常ビルドの完成画像は23枚。
+
 - シャフト穴の縁に引っ掛かりにくいよう、Oリング用T字治具のスライダー先端下面に傾斜を付けた。
 
 - Oリング挿入口ゲージ、溝回転チェッカー、挿入サポートをT字治具に統合。旧 SealEntryPrint.stl と SealRotaryPrint.stl を SealJigPrint.stl にまとめ、SealSliderPrint.stl と合わせて2部品にした。

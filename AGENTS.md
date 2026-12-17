@@ -27,7 +27,7 @@
 
 | パス | 役割 |
 | --- | --- |
-| `build.py` | `top_cover.py` → `cup_washer.py` → `nut_jig.py` → `seal_gauge.py` の順に実行し、ADMeshで各印刷用STLのY-up版を生成・検査し、断面図3枚、治具説明図2枚とBlenderの画像20枚を生成・検査 |
+| `build.py` | `top_cover.py` → `cup_washer.py` → `nut_jig.py` → `seal_gauge.py` の順に実行し、ADMeshで各印刷用STLのY-up版を生成・検査し、断面図2枚、治具説明図2枚とBlenderの画像19枚を生成・検査 |
 | `build_runs.py` | Gitタグとコミットの取得、出力先の採番、成功したビルドの選択 |
 | `test_build_runs.py` | 同秒の採番、ブランチの分離、未完了ビルドの除外を検査 |
 | `build_paths.py` | ビルド内の共通パスとファイル名の管理 |
@@ -56,16 +56,16 @@
 
 ### 画像を個別に再生成する（任意）
 
-ビルド後に `blender -b -P presentation.py` で4台連結の全景とケース装着例（5配色×2方向）、配線例2枚の計13枚、`python section.py` で断面図3枚を再生成できます。ケースは外観確認用の参考モデルです。
+ビルド後に `blender -b -P presentation.py` で4台連結の全景とケース装着例（5配色×2方向）、配線例2枚の計13枚、`python section.py` で断面図2枚を再生成できます。ケースは外観確認用の参考モデルです。
 
 
 ### 個別に実行する解析・描画
 
-通常ビルドで単体図4枚、分解図、前後図、4台と3台の間隔比較図、4台連結の全景、ケース装着例10枚（5配色×2方向）、配線例2枚、断面図3枚、治具説明図2枚を生成する。分解図だけを再生成する場合は `blender -b -P presentation.py -- --assembly` を実行する。以下は個別の実行方法。解析や描画の前に入力モデルが対象の設計と一致するか確認する。
+通常ビルドで単体図4枚、分解図、前後図、4台連結の全景、ケース装着例10枚（5配色×2方向）、配線例2枚、断面図2枚、治具説明図2枚を生成する。分解図だけを再生成する場合は `blender -b -P presentation.py -- --assembly` を実行する。以下は個別の実行方法。解析や描画の前に入力モデルが対象の設計と一致するか確認する。
 
 - `strength.py` で四隅M2式の挿抜4条件を解析する。ビルド後に `uv run strength.py`。例は `uv run strength.py --case cable-out --force 10`。旧M3用STEPには `--legacy-m3` を付ける。
 - `washer_strength.py` はカップワッシャー座面の接触を軸対称モデルで比較する。
-- `section.py` は組立STEPから中央断面、ケーブル周辺とナット経路を描画する。
+- `section.py` は組立STEPから中央断面とナット経路を描画する。
 - `scene.py` と `four.py` はBlenderでそれぞれ単体の各方向と4台連結時の画像を生成する。
 - `presentation.py` は `blender -b -P presentation.py` で4台連結とケース装着例、配線例を生成する。配線例だけなら `blender -b -P presentation.py -- --desk` を実行する。
 
@@ -107,7 +107,6 @@
 | [NutPaths.png](images/NutPaths.webp) | ナットの挿入経路とネジ軸断面 |
 | [Assembly.png](images/Assembly.webp) | 1台分の分解図 |
 | [FrontBack.png](images/FrontBack.webp) | 黒い4台連結スタンドの使用者側とケーブル側 |
-| [Spacing.png](images/Spacing.webp) | 長さ150 mmのシャフトに4台と3台を並べた間隔比較（通常ビルドで合成） |
 | [FourStands.png](images/FourStands.webp) | 4台連結の全景 |
 | [FourStandsInUse.png](images/FourStandsInUse.webp)、[FourStandsLow.png](images/FourStandsLow.webp) | ブラックのケース装着例（斜め上・低い視点） |
 | [FourStandsInUseWhiteSteel.png](images/FourStandsInUseWhiteSteel.webp)、[FourStandsLowWhiteSteel.png](images/FourStandsLowWhiteSteel.webp) | ホワイト＆スチールのケース装着例 |
@@ -115,4 +114,4 @@
 | [FourStandsInUseTranslucent.png](images/FourStandsInUseTranslucent.webp)、[FourStandsLowTranslucent.png](images/FourStandsLowTranslucent.webp) | トランスルーセントのケース装着例 |
 | [FourStandsInUseGlow.png](images/FourStandsInUseGlow.webp)、[FourStandsLowGlow.png](images/FourStandsLowGlow.webp) | 蓄光のケース装着例（暗所） |
 | [Desk.png](images/Desk.webp)、[DeskRear.png](images/DeskRear.webp) | 異なるサイズのケース3個と空きスタンド1台、右側で束ねたケーブル4本の配置例（正面・背面） |
-| [Section.png](images/Section.webp)、[Gap.png](images/Gap.webp) | 中央断面とメス端子周辺の隙間 |
+| [Section.png](images/Section.webp) | 中央断面とメス端子周辺の隙間 |

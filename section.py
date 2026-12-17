@@ -89,20 +89,6 @@ def overview(polygons, path):
     plt.close(fig)
 
 
-def cable_gap(polygons):
-    fig, ax = draw(polygons, (10, 5), [-28, -14, 11.6, 18.6])
-    label(ax, f"モールド厚さ {CABLE_HEIGHT:g} mm", -24, 17.2)
-    for y in (SOCKET_Y, STOP_Y):
-        ax.plot([-y]*2, [12.2, 16.6], ls="--", color=INK, lw=.8)
-    ax.annotate("", (-SOCKET_Y,12.85),(-STOP_Y,12.85),arrowprops=dict(arrowstyle="<->"))
-    label(ax, f"{SOCKET_Y-STOP_Y:.2f} mm", -19.8, 12.1)
-    ax.annotate("", (-22, CABLE_BOTTOM), (-22, SHELF_Z),
-                arrowprops=dict(arrowstyle="<->", color=ACCENT))
-    label(ax, f"{CABLE_BOTTOM-SHELF_Z:.2f} mm", -23.6, 14.9, 13, ACCENT)
-    fig.savefig(IMAGES / "Gap.png", dpi=130)
-    plt.close(fig)
-
-
 def nut_plan(parts):
     """水平断面はナットが通る高さ、縦断面はネジ軸を通る位置で切る。"""
     from dimensions import FASTENERS, SCREW_YS, LID_Y0, LID_WALL_Y, SLOT_Z, SCREW_LENGTH, NUT_POCKET, NUT_TAPER_WIDTH, NUT_FLATS
@@ -178,5 +164,4 @@ if __name__ == "__main__":
     parts = {name: assembly.objects[name].obj for name in COLORS if name in assembly.objects}
     outlines = cross_sections(parts)
     overview(outlines, IMAGES / "Section.png")
-    cable_gap(outlines)
     nut_plan({name: obj.obj for name, obj in assembly.objects.items() if obj.obj is not None})
