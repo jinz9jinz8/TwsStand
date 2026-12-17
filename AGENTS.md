@@ -25,6 +25,18 @@
 
 現行のM2ナット式を変更するときは、まず `top_cover.py` を確認する。リポジトリのルートで仮想環境を有効にし、`python build.py` を実行する。
 
+AIからの実行時は、ユーザー用systemdが使える環境では次の方法でビルドを起動する。起動コマンドや進捗確認が終了してもビルドを継続できる。仮想環境は移動前のパスを参照することがあるため、Pythonを直接指定する。
+
+```bash
+mkdir -p output
+log=$(mktemp "$PWD/output/tws-build-XXXXXXXX.log") && echo "$log" &&
+systemd-run --user --unit=tws-stand-build --collect --service-type=exec \
+  --working-directory="$PWD" --property="StandardOutput=append:$log" \
+  --property=StandardError=inherit "$PWD/.venv/bin/python" -u "$PWD/build.py"
+```
+
+起動成功後は表示されたログの先頭行で今回の出力先を確認し、同じフォルダの `images/` で進捗、`build.json` で完了を確認する。待機が切れても再起動せず、先に同じログと出力先を確認する。異常終了時は `journalctl --user -u tws-stand-build.service -n 15 --no-pager` も確認する。systemdが使えない環境では `.venv/bin/python -u build.py` で実行する。
+
 | パス | 役割 |
 | --- | --- |
 | `build.py` | `top_cover.py` → `cup_washer.py` → `nut_jig.py` → `seal_gauge.py` の順に実行し、ADMeshで各印刷用STLのY-up版を生成・検査し、断面図2枚、治具説明図2枚とBlenderの画像19枚を生成・検査 |
