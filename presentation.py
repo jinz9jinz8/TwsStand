@@ -93,9 +93,8 @@ def walnut_surface():
     return wood
 
 
-def stands(scene, black, positions=POSITIONS, resin=None):
-    if resin is None:
-        resin = black_resin()
+def stands(scene, black, positions=POSITIONS):
+    resin = black_resin()
     metal = material('USB', (.59, .62, .64), .94, .22)
     rail = material('Oxide', (.041, .045, .052), .65, .27)
     colors = {

@@ -12,7 +12,7 @@ def main():
     from build_paths import IMAGES, OUT, PRINT, PRINT_FILES
     from verify import check_mesh
 
-    for script in ("top_cover.py", "cup_washer.py", "nut_jig.py", "seal_gauge.py", "float_model.py", "shaft_stand.py"):
+    for script in ("top_cover.py", "cup_washer.py", "nut_jig.py", "seal_gauge.py", "shaft_stand.py"):
         subprocess.run([sys.executable, ROOT / script], cwd=OUT, check=True)
 
     # 印刷用だけを回転し、Blender用の組立座標は保持する。
@@ -30,7 +30,7 @@ def main():
         with TemporaryFile(mode="w+", encoding="utf-8", errors="replace") as log:
             try:
                 subprocess.run(["blender", "-b", "--python-exit-code", "1", "-P",
-                                ROOT / "float_view.py", "-P", ROOT / "shaft_view.py",
+                                ROOT / "shaft_view.py",
                                 "-P", ROOT / "presentation.py", "--", "--all", "--views", tmp],
                                cwd=OUT, check=True, stdout=log, stderr=subprocess.STDOUT)
             except subprocess.CalledProcessError:
@@ -43,7 +43,6 @@ def main():
             sheet.paste(back, (0, front.height))
             sheet.save(IMAGES / "FrontBack.png")
     images = ("ShaftFrame", "ShaftDesk", "ShaftFront",
-              "Float", "FloatSide", "FloatExploded", "FloatSpacers",
               "SealGauges", "NutJig", "CoverUnderside", "Side", "RoundFront", "NutPaths", "TopCover", "Assembly", "FrontBack", "FourStands", "FourStandsInUse",
               "FourStandsLow", "FourStandsInUseWhiteSteel", "FourStandsLowWhiteSteel",
               "FourStandsInUseWoodBrick", "FourStandsLowWoodBrick",
