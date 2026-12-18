@@ -9,7 +9,9 @@ IMAGES = OUT / "images"
 ANALYSIS = OUT / "analysis"
 
 PRINT_FILES = ("OuterPrint.stl", "LowerPrint.stl", "CupWasherPrint.stl", "NutJigPrint.stl",
-               "SealJigPrint.stl", "SealSliderPrint.stl")
+               "SealJigPrint.stl", "SealSliderPrint.stl", "FloatHalfPrint.stl",
+               "FloatSpacer05Print.stl", "FloatSpacer10Print.stl", "FloatSpacer20Print.stl",
+               "ShaftFootPrint.stl")
 PARTS = ("Cover", "Sleeper", "Body", "Plug",
          *(f"Screw{i}" for i in range(4)), *(f"Nut{i}" for i in range(4)),
          "Rail0", "Rail1", "Seal0", "Seal1")

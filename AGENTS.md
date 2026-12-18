@@ -39,7 +39,7 @@ systemd-run --user --unit=tws-stand-build --collect --service-type=exec \
 
 | パス | 役割 |
 | --- | --- |
-| `build.py` | `top_cover.py` → `cup_washer.py` → `nut_jig.py` → `seal_gauge.py` の順に実行し、ADMeshで各印刷用STLのY-up版を生成・検査し、断面図2枚、治具説明図2枚とBlenderの画像19枚を生成・検査 |
+| `build.py` | `top_cover.py` → `cup_washer.py` → `nut_jig.py` → `seal_gauge.py` → `float_model.py` → `shaft_stand.py` の順に実行し、ADMeshで各印刷用STLのY-up版を生成・検査し、断面図2枚、治具説明図2枚とBlenderの画像26枚を生成・検査 |
 | `build_runs.py` | Gitタグとコミットの取得、出力先の採番、成功したビルドの選択 |
 | `test_build_runs.py` | 同秒の採番、ブランチの分離、未完了ビルドの除外を検査 |
 | `build_paths.py` | ビルド内の共通パスとファイル名の管理 |
@@ -47,6 +47,9 @@ systemd-run --user --unit=tws-stand-build --collect --service-type=exec \
 | `design.py` | 外装・下固定具・アダプタの共通形状と干渉検査 |
 | `verify.py` | STLのメッシュ検査。現行モデルでも検査関数を使用 |
 | `top_cover.py` | 四隅ネジ式の上面カバー・本体・カバー前後のナット用スリットの生成と組立検証 |
+| `shaft_stand.py`、`shaft_view.py` | 机に置くシャフト受けの共通脚、従来型との組立と検査、フレーム・机上例2方向の描画 |
+| `organizer.py` | コの字アクリル台に従来型4台を載せ、下段の充電器に接続した机上例の任意描画 |
+| `float_model.py`、`float_view.py` | TwoFloorsのFloat半体・C字型スペーサー・組立モデルの生成、積層と配線の検査、組立図・側面図・分解図・スペーサー図の描画 |
 | `cup_washer.py` | シャフト端のオプション部品、カップワッシャーの生成と寸法検査 |
 | `nut_jig.py`、`nut_jig_figure.py` | 任意印刷のナットスリット治具、3種類の先端と4溝の干渉検査、説明図の生成 |
 | `seal_gauge.py` | Oリング挿入口ゲージ・溝回転チェッカー・挿入サポートを兼ねるT字治具、アリ溝の摺動検査、前後2か所の挿入・回転検査と説明図 |
@@ -60,10 +63,10 @@ systemd-run --user --unit=tws-stand-build --collect --service-type=exec \
 
 | 配下のパス | 内容と生成元 |
 | --- | --- |
-| `print/` | `top_cover.py` の OuterPrint.stl・LowerPrint.stl、`cup_washer.py` の CupWasherPrint.stl、`nut_jig.py` の NutJigPrint.stl、`seal_gauge.py` の SealJigPrint.stl・SealSliderPrint.stl と各部品の `.Y-UP.stl` |
-| `assembly/` | 組立用 TopCover.step、解析用 Cover.step・Sleeper.step、オプションの CupWasher.step・NutJig.step・SealJig.step・SealSlider.step、T字治具組立用 SealJigPair.step |
-| `render/` | `top_cover.py` のM2ナット式の部品別STL。Blender用 |
-| `images/` | `section.py` の断面図、`nut_jig_figure.py`、`seal_gauge.py` の治具説明図、`scene.py`、`four.py`、`presentation.py` のレンダリング画像 |
+| `print/` | `top_cover.py` の OuterPrint.stl・LowerPrint.stl、`cup_washer.py` の CupWasherPrint.stl、`nut_jig.py` の NutJigPrint.stl、`seal_gauge.py` の SealJigPrint.stl・SealSliderPrint.stl、`float_model.py` の FloatHalfPrint.stl・FloatSpacer05Print.stl・FloatSpacer10Print.stl・FloatSpacer20Print.stl、`shaft_stand.py` の ShaftFootPrint.stl と各部品の `.Y-UP.stl` |
+| `assembly/` | 組立用 TopCover.step、解析用 Cover.step・Sleeper.step、オプションの CupWasher.step・NutJig.step・SealJig.step・SealSlider.step、T字治具組立用 SealJigPair.step、Float.step・FloatHalf.step・FloatSpacer05.step・FloatSpacer10.step・FloatSpacer20.step、ShaftFoot.step・ShaftStand.step |
+| `render/` | `top_cover.py`、`float_model.py`、`shaft_stand.py` の部品別STLと支持脚用Support.json。Blender用 |
+| `images/` | `section.py` の断面図、`nut_jig_figure.py`、`seal_gauge.py` の治具説明図、`scene.py`、`four.py`、`presentation.py`、`float_view.py`、`shaft_view.py` のレンダリング画像 |
 | `analysis/` | `strength.py --legacy-m3 --plot` の応力分布図 |
 
 ### 画像を個別に再生成する（任意）
@@ -73,8 +76,11 @@ systemd-run --user --unit=tws-stand-build --collect --service-type=exec \
 
 ### 個別に実行する解析・描画
 
-通常ビルドで単体図4枚、分解図、前後図、4台連結の全景、ケース装着例10枚（5配色×2方向）、配線例2枚、断面図2枚、治具説明図2枚を生成する。分解図だけを再生成する場合は `blender -b -P presentation.py -- --assembly` を実行する。以下は個別の実行方法。解析や描画の前に入力モデルが対象の設計と一致するか確認する。
+通常ビルドで単体図4枚、分解図、前後図、4台連結の全景、ケース装着例10枚（5配色×2方向）、配線例2枚、断面図2枚、治具説明図2枚、Floatの4枚、シャフト受けの3枚を生成する。分解図だけを再生成する場合は `blender -b -P presentation.py -- --assembly` を実行する。以下は個別の実行方法。解析や描画の前に入力モデルが対象の設計と一致するか確認する。
 
+- `python shaft_stand.py --length 180` で長さ180 mmの組立例を単独生成。印刷用の脚はシャフト長によらず同形。単独生成先を `TWS_BUILD_DIR` に指定して `blender -b --python-exit-code 1 -P shaft_view.py` で画像3枚とビルド直下の ShaftDesk.blend を作成。通常ビルドは長さ150 mmで生成する。
+- `blender -b --python-exit-code 1 -P organizer.py` で通常ビルド後に机上例を追加描画する。出力はビルド直下の Organizer.blend と images/Organizer.png（配線側）・OrganizerFront.png（正面）・OrganizerRouting.png（スタンドを非表示にした配線図）。末尾に `-- --draft` を付けるとビルド直下に低解像度PNGだけを出力する。
+- `python float_model.py` でFloat単体を別フォルダに生成する。`blender -b -P float_view.py` は成功済みビルドのFloat.png、FloatSide.png、FloatExploded.png、FloatSpacers.pngを再生成する。
 - `strength.py` で四隅M2式の挿抜4条件を解析する。ビルド後に `uv run strength.py`。例は `uv run strength.py --case cable-out --force 10`。旧M3用STEPには `--legacy-m3` を付ける。
 - `washer_strength.py` はカップワッシャー座面の接触を軸対称モデルで比較する。
 - `section.py` は組立STEPから中央断面とナット経路を描画する。
