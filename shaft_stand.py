@@ -33,9 +33,17 @@ CLAMP_Z = AXIS-CLAMP_DISTANCE
 HEAD_SEAT, NUT_SEAT = OFFSET-2.4, OFFSET+3.6
 HEAD_R, HEAD_H = 2.75, 2.0  # M3 十字穴付きなべ小ねじ
 RECESS_R = 3.4
-CAP_DIAMETER = 2*RECESS_R
+CAP_ROOT_R = 3.30
+CAP_FACE_R = 3.35
+RIB_COUNT = 8
+RIB_HEIGHT = .15
+RIB_R = .30
+RIB_START, RIB_END = .16, 2.95
 CAVITY_R, CAVITY_DEPTH = 2.8, 2.5
-NOTCH_WIDTH, NOTCH_DEPTH = 2., .6
+FACE_WALL = .75
+CAP_INNER_R = .8
+NOTCH_WIDTH, NOTCH_DEPTH = 2., .85
+CAVITY_SHOULDER = 2.4  # ねじ中心から溝両脇の肩まで。入口の深さとは独立
 NOTCH_BOTTOM = 3.4  # 顎の座面から溝の奥まで
 SCREW_LENGTH = 10.
 SCREW_X = WEB/2
@@ -103,9 +111,16 @@ def pan_screw():
     return screw
 
 
+def removal_blade(thickness=.4):
+    """溝の奥から空洞へ入れる薄い平刃。座面から刃先中央まで2.25 mmの位置まで挿入。"""
+    return (W("XY").box(1.5,thickness,15)
+            .translate((0,0,7.5)).rotate((0,0,0),(1,0,0),-18)
+            .translate((0,2.01,2.25)))
+
+
 def screw_cap():
     """顎の座面に当たる環状の縁を下に造形。Y+が溝側、Z+が化粧面。"""
-    r = CAP_DIAMETER/2
+    r = CAP_FACE_R
     # シャフト周りの接線と巻き先端のRを、ねじ軸を基準にした断面に変換。
     delta = radians(ANGLE)-FLARE
     cy = TIP_R-RECESS_R-TIP_WALL
@@ -113,18 +128,43 @@ def screw_cap():
     def arc(t):
         return cy-TIP_R*sin(t), cz+TIP_R*cos(t)
     end = asin((cy+r+.1)/TIP_R)
-    top = HEAD_SEAT-OFFSET+(HEADROOM-(CLAMP_DISTANCE-r-.1)*sin(delta))/cos(delta)
+    def front(y):
+        return HEAD_SEAT-OFFSET+(HEADROOM-(CLAMP_DISTANCE-y)*sin(delta))/cos(delta)
+    def back(y):
+        return front(y)-FACE_WALL/cos(delta)
+    top = front(r+.1)
     profile = (W("YZ",origin=(-r-.1,0,0)).moveTo(-r-.1,0)
                .lineTo(*arc(end)).threePointArc(arc((end+delta)/2),arc(delta))
                .lineTo(r+.1,top).lineTo(r+.1,0).close().extrude(2*r+.2))
-    plug = W("XY").circle(r).extrude(top+.1).edges("<Z").chamfer(.15)
+    # 座面側は面取り。化粧面の手前で円形の縁に戻す。
+    plug = (W("XZ").polyline([(0,0),(CAP_ROOT_R-.1,0),(CAP_ROOT_R,.1),
+                             (CAP_ROOT_R,3.05),(r,3.20),(r,top+.1),(0,top+.1)])
+            .close().revolve(360,(0,0),(0,1)))
+    # 溝をリブ間の中央に置く。両端を丸めて挿入と抜き取りを案内する。
+    rib = (W("XY",origin=(CAP_ROOT_R+RIB_HEIGHT-RIB_R,0,RIB_START))
+           .circle(RIB_R).extrude(RIB_END-RIB_START).edges("%CIRCLE").fillet(.26))
+    for i in range(RIB_COUNT):
+        plug = plug.union(rib.rotate((0,0,0),(0,0,1),360*(i+.5)/RIB_COUNT))
     # 座面を原点とし、ねじ頭を丸ごと避ける。フタの長さは顎の外形だけで決まる。
-    cavity = W("XY",origin=(0,0,-1)).circle(CAVITY_R).extrude(CAVITY_DEPTH+1)
     floor = r-NOTCH_DEPTH
+    inner = floor-.35
     z = NOTCH_BOTTOM
+    # 化粧面の平坦部と平行に裏を抜く。溝側の肩は角穴の両脇に残す。
+    limit = (W("YZ",origin=(-r,0,0))
+             .polyline([(-r,-1),(-r,back(-r)),(r,back(r)),(r,-1)])
+             .close().extrude(2*r))
+    # 化粧面裏と内周の境目を丸めてから、溝両脇の肩を残す。
+    shoulder = (W("YZ",origin=(-r,0,0)).moveTo(CAVITY_SHOULDER,CAVITY_DEPTH)
+                .rect(r,top,centered=False).extrude(2*r))
+    cavity = (W("XY",origin=(0,0,-1)).circle(CAVITY_R).extrude(top+2)
+              .intersect(limit).edges("%ELLIPSE").fillet(CAP_INNER_R)
+              .cut(shoulder))
+    # 入口の斜面から化粧面裏に沿って中心まで抜き、溝幅内に内周Rを残さない。
+    # 座面側は内径の位置で止め、外周とリブを維持する。
     notch = (W("YZ",origin=(-NOTCH_WIDTH/2,0,0))
-             .polyline([(floor,top+.2),(floor,z+.9),(floor-.35,z+.55),
-                        (floor-.35,z),(r+.2,z),(r+.2,top+.2)])
+             .polyline([(floor,top+.2),(floor,front(floor)),(inner,back(inner)),
+                        (0,back(0)),(0,CAVITY_DEPTH),(CAVITY_R,CAVITY_DEPTH),
+                        (CAVITY_R,z),(r+.2,z),(r+.2,top+.2)])
              .close().extrude(NOTCH_WIDTH))
     return plug.intersect(profile).cut(cavity).cut(notch)
 
@@ -229,15 +269,29 @@ def check(unit, parts, charger, length, centers):
     x0, _, z0, x1, _, _ = bounds(unit)
     assert abs(z0) < EPS and abs(x0) < EPS and abs(x1-WEB) < EPS
     assert CAVITY_R>HEAD_R and CAVITY_DEPTH>HEAD_H+.15
-    assert NOTCH_BOTTOM-CAVITY_DEPTH>=.8
+    assert NOTCH_BOTTOM>CAVITY_DEPTH
     # 座面から奥へ0.1 mmの環状領域が全周で中実であること。
     seat = incline(transverse(HEAD_SEAT,HEAD_SEAT+.1,RECESS_R).cut(
         transverse(0,BASE,CAVITY_R)))
     for ring in paired(seat):
         assert ring.val().cut(unit.val()).Volume()<EPS
-    # 上側の溝までねじ軸に沿って差し込む平板と、キャップ全体の抜き差し経路。
-    blade = W("XY").box(1.8,.4,16).translate((0,RECESS_R-.37,NOTCH_BOTTOM+8.1))
-    sweep = incline(transverse(0,HEAD_SEAT,CAP_DIAMETER/2))
+    # 刃先が溝奥の開口を通り、フタ裏の空洞に達してもねじ頭には触れない。
+    blade = removal_blade()
+    assert bounds(blade)[2]<CAVITY_DEPTH
+    assert cap_position(blade).val().distance(incline(pan_screw()).val())>EPS
+    # 変形前のモデルでは座ぐりを超えるのは縦リブの山だけ。
+    assert CAP_ROOT_R<CAP_FACE_R<RECESS_R<CAP_ROOT_R+RIB_HEIGHT
+    bore = W("XY",origin=(0,0,-1)).circle(RECESS_R).extrude(10)
+    # 内側のRがねじ頭用の円筒空間に張り出さないこと。
+    cap = screw_cap().val()
+    head_space = W("XY").circle(CAVITY_R).extrude(CAVITY_DEPTH)
+    assert cap.intersect(head_space.val()).Volume()<EPS
+    excess = cap.cut(bore.val())
+    assert len(excess.Solids())==RIB_COUNT
+    for peak in excess.Solids():
+        box = peak.BoundingBox()
+        assert box.zmin>RIB_START and box.zmax<RIB_END
+    sweep = incline(transverse(0,HEAD_SEAT,RECESS_R))
     for tool, lid, path in zip(paired(cap_position(blade)),paired(seated_cap()),paired(sweep)):
         assert tool.val().distance(unit.val())>EPS
         assert tool.val().distance(lid.val())>EPS
@@ -274,7 +328,10 @@ def check(unit, parts, charger, length, centers):
             clamp = parts[f"Clamp{side}{i}"].val()
             lid = parts[f"Cap{side}{i}"].val()
             assert lid.distance(clamp)>=CAVITY_R-HEAD_R-EPS
-            assert lid.distance(leg)<EPS and lid.intersect(leg).Volume()<EPS
+            # 座ぐりの通過域は上で検査済み。全リブが同じ締め代で穴の内壁に当たる。
+            contact = lid.intersect(leg)
+            assert len(contact.Solids())==RIB_COUNT
+            assert abs(contact.Volume()-excess.Volume())<EPS
             nut = parts[f"Nut{side}{i}"].val()
             washer = parts[f"Washer{side}{i}"].val()
             bolt = parts[f"Stop{side}{i}"].val()
