@@ -163,7 +163,7 @@ def draw():
     for file in sorted(RENDER.glob('Support*.stl')):
         bpy.ops.wm.stl_import(filepath=str(file))
         name = file.stem[7:]
-        mat = resin if name.startswith('Foot') else rubber if name.startswith('Washer') else metal
+        mat = resin if name.startswith(("Foot","Cap")) else rubber if name.startswith('Washer') else metal
         bpy.context.object.data.materials.append(mat)
     draft = '--draft' in sys.argv
     scene.cycles.samples = 5 if draft else 32
